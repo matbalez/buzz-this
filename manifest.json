@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Buzz This",
+  "description": "Ask your Buzz agent to improve the open-source website you are viewing.",
+  "version": "0.1.0",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://flint.communities.buzz.xyz/*"
+  ],
+  "action": {
+    "default_title": "Buzz This",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
+

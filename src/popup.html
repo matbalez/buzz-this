@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Buzz This</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <div>
+          <h1>Buzz This</h1>
+          <p>Ship a better web.</p>
+        </div>
+      </header>
+
+      <section id="login-view" hidden>
+        <p class="eyebrow">Connect to Buzz</p>
+        <form id="login-form">
+          <label>
+            Relay
+            <input id="relay" value="wss://flint.communities.buzz.xyz" disabled />
+          </label>
+          <label>
+            Your nsec
+            <input
+              id="nsec"
+              type="password"
+              autocomplete="off"
+              placeholder="nsec1…"
+              required
+            />
+          </label>
+          <label>
+            Favorite agent
+            <input
+              id="agent-npub"
+              autocomplete="off"
+              placeholder="npub1…"
+              required
+            />
+          </label>
+          <p class="security-note">
+            Your nsec stays in Chrome session storage and clears when Chrome exits.
+          </p>
+          <button type="submit">Connect</button>
+        </form>
+      </section>
+
+      <section id="scanner-view" class="centered" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="scan-title">Scanning…</p>
+        <p class="muted">Looking for the site’s open-source repository.</p>
+      </section>
+
+      <section id="request-view" hidden>
+        <p class="eyebrow">Open source detected</p>
+        <a id="repo-link" class="repo-card" target="_blank" rel="noreferrer">
+          <span class="repo-icon" aria-hidden="true">&lt;/&gt;</span>
+          <span>
+            <strong id="repo-name"></strong>
+            <small id="repo-description"></small>
+          </span>
+        </a>
+        <form id="request-form">
+          <label for="instruction">Make a change to this site</label>
+          <textarea
+            id="instruction"
+            maxlength="8000"
+            placeholder="Describe the improvement you want your agent to make…"
+            required
+          ></textarea>
+          <button id="launch-button" type="submit">Buzz my agent</button>
+        </form>
+      </section>
+
+      <section id="empty-view" class="centered" hidden>
+        <div class="empty-icon" aria-hidden="true">?</div>
+        <p class="scan-title">No public repo found</p>
+        <p class="muted">
+          This page does not appear to link to a public GitHub repository.
+        </p>
+        <button id="scan-again" class="secondary" type="button">Scan again</button>
+      </section>
+
+      <section id="success-view" class="centered" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <p class="scan-title">Agent buzzed</p>
+        <p id="success-copy" class="muted"></p>
+        <code id="channel-id"></code>
+      </section>
+
+      <p id="error" role="alert" hidden></p>
+      <footer id="session-footer" hidden>
+        <span>Flint relay</span>
+        <button id="logout" type="button">Log out</button>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
+
