@@ -33,4 +33,3 @@ export function validateLogin(nsec, agentNpub) {
     userPubkey: getPublicKey(secretKey),
   };
 }
-

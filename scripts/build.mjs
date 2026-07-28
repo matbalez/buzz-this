@@ -26,4 +26,3 @@ await Promise.all(
     return copyFile(source, new URL(name, outdir));
   }),
 );
-

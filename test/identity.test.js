@@ -35,4 +35,3 @@ test("rejects the wrong bech32 identity types", () => {
   assert.throws(() => decodeNsec(userNpub), /valid nsec/);
   assert.throws(() => decodeNpub(nsec), /valid agent npub/);
 });
-

@@ -28,4 +28,3 @@ unpacked**.
 
 The MVP signs events locally. It does not transmit the nsec itself or persist it
 to disk through `chrome.storage.local`. Closing Chrome clears the session copy.
-
