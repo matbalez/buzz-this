@@ -18,6 +18,10 @@ test("normalizes repository subpaths and rejects non-repository GitHub links", (
   assert.equal(normalizeGitHubRepoUrl("https://github.com/block"), null);
   assert.equal(normalizeGitHubRepoUrl("https://github.com/topics/nostr"), null);
   assert.equal(normalizeGitHubRepoUrl("https://gitlab.com/block/buzz"), null);
+  assert.equal(
+    normalizeGitHubRepoUrl("https://github.com/acme/%E0%A4%A"),
+    null,
+  );
 });
 
 test("ranks links with explicit open-source language above incidental links", () => {
@@ -35,8 +39,24 @@ test("ranks links with explicit open-source language above incidental links", ()
 
   const candidates = scanDocument(document);
   assert.equal(candidates[0].repositoryUrl, "https://github.com/example/site");
-  assert.equal(candidates[1].repositoryUrl, "https://github.com/example/docs");
-  assert.ok(candidates[0].score > candidates[1].score);
+  assert.equal(candidates.length, 1);
+});
+
+test("rejects incidental repository links without a source signal", () => {
+  const { document } = parseHTML(`
+    <html>
+      <body>
+        <a href="https://github.com/alice/unrelated-tool">
+          Alice's side project
+        </a>
+        <a href="https://github.com/bob/another-tool">
+          Bob also keeps projects on GitHub
+        </a>
+      </body>
+    </html>
+  `);
+
+  assert.deepEqual(scanDocument(document), []);
 });
 
 test("honors repository link metadata", () => {
@@ -58,4 +78,3 @@ test("honors repository link metadata", () => {
     },
   ]);
 });
-

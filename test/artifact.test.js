@@ -16,7 +16,11 @@ test("builds a self-contained Manifest V3 extension artifact", async () => {
   const { document } = parseHTML(popupHtml);
 
   assert.equal(manifest.manifest_version, 3);
-  assert.deepEqual(manifest.permissions.sort(), ["activeTab", "storage"]);
+  assert.deepEqual(manifest.permissions.sort(), [
+    "activeTab",
+    "scripting",
+    "storage",
+  ]);
   assert.ok(
     manifest.host_permissions.includes("https://api.github.com/*"),
   );
@@ -47,4 +51,3 @@ test("keeps the credential input out of persistent autocomplete", async () => {
   assert.equal(nsec.getAttribute("type"), "password");
   assert.equal(nsec.getAttribute("autocomplete"), "off");
 });
-

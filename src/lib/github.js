@@ -30,7 +30,13 @@ export async function verifyPublicRepository(repositoryUrl, fetchImpl = fetch) {
   }
 
   const repository = await response.json();
-  if (repository.private === true || repository.disabled === true) return null;
+  if (
+    repository.private === true ||
+    repository.disabled === true ||
+    repository.archived === true
+  ) {
+    return null;
+  }
 
   return {
     archived: repository.archived === true,
@@ -55,4 +61,3 @@ export async function findFirstPublicRepository(
   }
   return null;
 }
-

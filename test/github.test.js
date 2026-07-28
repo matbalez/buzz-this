@@ -69,6 +69,26 @@ test("skips missing candidates and selects the first public repository", async (
   assert.equal(requested.length, 2);
 });
 
+test("skips archived candidates and selects an active repository", async () => {
+  const repository = await findFirstPublicRepository(
+    [
+      { repositoryUrl: "https://github.com/example/archived" },
+      { repositoryUrl: "https://github.com/example/active" },
+    ],
+    async (url) =>
+      response(200, {
+        archived: url.endsWith("/archived"),
+        full_name: url.endsWith("/archived")
+          ? "example/archived"
+          : "example/active",
+        html_url: url,
+        private: false,
+      }),
+  );
+
+  assert.equal(repository.fullName, "example/active");
+});
+
 test("reports GitHub rate limiting", async () => {
   await assert.rejects(
     verifyPublicRepository(
@@ -78,4 +98,3 @@ test("reports GitHub rate limiting", async () => {
     /rate-limited/,
   );
 });
-

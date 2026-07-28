@@ -3,7 +3,7 @@
   "name": "Buzz This",
   "description": "Ask your Buzz agent to improve the open-source website you are viewing.",
   "version": "0.1.0",
-  "permissions": ["activeTab", "storage"],
+  "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": [
     "https://api.github.com/*",
     "https://flint.communities.buzz.xyz/*"
@@ -20,4 +20,3 @@
     }
   ]
 }
-

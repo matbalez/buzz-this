@@ -1,4 +1,5 @@
 import { authenticateRelay, launchBuild } from "./lib/buzz.js";
+import { scanTab } from "./lib/chrome.js";
 import { findFirstPublicRepository } from "./lib/github.js";
 import { validateLogin } from "./lib/identity.js";
 
@@ -54,22 +55,6 @@ function activeTab() {
       if (error) return reject(new Error(error.message));
       if (!tabs[0]?.id) return reject(new Error("No active browser tab."));
       resolve(tabs[0]);
-    });
-  });
-}
-
-function scanTab(tabId) {
-  return new Promise((resolve, reject) => {
-    chrome.tabs.sendMessage(tabId, { type: "BUZZ_THIS_SCAN" }, (response) => {
-      const error = chrome.runtime.lastError;
-      if (error) {
-        return reject(
-          new Error(
-            "Buzz This cannot scan this browser page. Open a website and try again.",
-          ),
-        );
-      }
-      resolve(response);
     });
   });
 }
