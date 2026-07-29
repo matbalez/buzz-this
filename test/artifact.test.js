@@ -81,9 +81,18 @@ test("keeps the credential input out of persistent autocomplete", async () => {
 
   assert.equal(nsec.getAttribute("type"), "password");
   assert.equal(nsec.getAttribute("autocomplete"), "off");
+  const disclosure =
+    document.querySelector("#login-view .security-note").textContent;
   assert.match(
-    document.querySelector(".security-note").textContent,
+    disclosure,
     /Chrome session storage/,
+  );
+  assert.match(disclosure, /inspect this tab’s links and\s+nearby text locally/);
+  assert.match(disclosure, /ask GitHub to verify/);
+  assert.match(disclosure, /public six-hour Buzz channel/);
+  assert.equal(
+    document.querySelector('#login-form button[type="submit"]').textContent,
+    "Connect & scan this tab",
   );
   assert.match(
     document.querySelector(".data-note").textContent,

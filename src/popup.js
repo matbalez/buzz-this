@@ -167,7 +167,7 @@ byId("login-form").addEventListener("submit", async (event) => {
     showError(error);
   } finally {
     button.disabled = false;
-    button.textContent = "Connect";
+    button.textContent = "Connect & scan this tab";
   }
 });
 

@@ -18,7 +18,8 @@ Chrome Web Store review.
 
 1. Open https://github.com/matbalez/buzz-this in Chrome.
 2. Click the Buzz This toolbar icon.
-3. Enter the test nsec and favorite agent npub above, then click **Connect**.
+3. Enter the test nsec and favorite agent npub above, then click
+   **Connect & scan this tab**.
 4. Confirm the extension reports **Open source detected** and shows
    `matbalez/buzz-this`.
 5. Enter this exact test request:
