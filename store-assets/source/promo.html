@@ -1,0 +1,122 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        width: 100%;
+      }
+
+      body {
+        align-items: center;
+        background:
+          radial-gradient(circle at 18% 20%, rgba(233, 75, 135, 0.32), transparent 25%),
+          radial-gradient(circle at 84% 80%, rgba(249, 214, 72, 0.2), transparent 31%),
+          #11151c;
+        display: flex;
+        justify-content: center;
+      }
+
+      .route {
+        height: 52%;
+        position: relative;
+        width: 72%;
+      }
+
+      .route::before {
+        border-top: max(3px, 0.6vw) dashed rgba(249, 214, 72, 0.62);
+        content: "";
+        left: 20%;
+        position: absolute;
+        right: 20%;
+        top: 50%;
+        transform: rotate(-8deg);
+      }
+
+      .node {
+        align-items: center;
+        background: #202631;
+        border: max(2px, 0.22vw) solid #3b4350;
+        border-radius: 22%;
+        display: flex;
+        height: min(24vw, 150px);
+        justify-content: center;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: min(24vw, 150px);
+      }
+
+      .node:first-child {
+        left: 0;
+      }
+
+      .node:last-child {
+        right: 0;
+      }
+
+      .repo-lines {
+        display: grid;
+        gap: min(2vw, 12px);
+        width: 58%;
+      }
+
+      .repo-lines i {
+        background: #7f8998;
+        border-radius: 100px;
+        display: block;
+        height: min(1.5vw, 9px);
+      }
+
+      .repo-lines i:last-child {
+        width: 66%;
+      }
+
+      .agent {
+        border: min(2vw, 12px) solid #68db97;
+        border-radius: 50%;
+        height: 58%;
+        position: relative;
+        width: 58%;
+      }
+
+      .agent::after {
+        background: #68db97;
+        border-radius: 50%;
+        bottom: 13%;
+        content: "";
+        height: 16%;
+        position: absolute;
+        right: 13%;
+        width: 16%;
+      }
+
+      .logo {
+        filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.35));
+        height: min(30vw, 184px);
+        left: 50%;
+        position: absolute;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: min(30vw, 184px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="route">
+      <div class="node">
+        <span class="repo-lines"><i></i><i></i><i></i></span>
+      </div>
+      <img class="logo" src="../../assets/logo/buzz-this-icon.svg" alt="" />
+      <div class="node"><span class="agent"></span></div>
+    </div>
+  </body>
+</html>

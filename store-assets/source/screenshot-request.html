@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 800px;
+        margin: 0;
+        overflow: hidden;
+        width: 1280px;
+      }
+
+      body {
+        background: #e9efe4;
+        color: #183224;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      }
+
+      .browser {
+        background: #f7f8f5;
+        border-bottom: 1px solid #d7ddd3;
+        height: 72px;
+        padding: 15px 28px;
+      }
+
+      .address {
+        background: #fff;
+        border: 1px solid #d9ded7;
+        border-radius: 12px;
+        color: #69766c;
+        font-size: 14px;
+        margin: 0 auto;
+        max-width: 900px;
+        padding: 11px 18px;
+      }
+
+      nav {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+        padding: 30px 70px 0;
+      }
+
+      .site-brand {
+        font-size: 20px;
+        font-weight: 900;
+      }
+
+      nav span:last-child {
+        color: #5c7462;
+        font-size: 14px;
+      }
+
+      .hero {
+        max-width: 710px;
+        padding: 105px 70px;
+      }
+
+      .kicker {
+        color: #e94b87;
+        font-size: 13px;
+        font-weight: 850;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        font-size: 60px;
+        letter-spacing: -0.05em;
+        line-height: 1.02;
+        margin: 18px 0;
+      }
+
+      .hero p {
+        color: #526b58;
+        font-size: 19px;
+        line-height: 1.6;
+        max-width: 580px;
+      }
+
+      .source {
+        color: #183224;
+        font-weight: 800;
+      }
+
+      iframe {
+        background: #090b0f;
+        border: 0;
+        border-radius: 14px;
+        box-shadow: 0 24px 60px rgba(18, 29, 21, 0.3);
+        height: 600px;
+        position: absolute;
+        right: 54px;
+        top: 104px;
+        width: 390px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="browser">
+      <div class="address">https://open-garden.example</div>
+    </div>
+    <nav>
+      <div class="site-brand">Open Garden</div>
+      <span>Planting guide · Community · About</span>
+    </nav>
+    <section class="hero">
+      <div class="kicker">Grow together</div>
+      <h2>A better garden, built in the open.</h2>
+      <p>
+        Plan seasons, share local knowledge, and help every neighborhood grow.
+        Open Garden is community-built and
+        <span class="source">open source on GitHub.</span>
+      </p>
+    </section>
+    <iframe src="popup-request.html" title="Buzz This request popup"></iframe>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 800px;
+        margin: 0;
+        overflow: hidden;
+        width: 1280px;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 20% 18%, rgba(249, 214, 72, 0.14), transparent 28%),
+          #11151c;
+        color: #f7f8fa;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      }
+
+      .browser {
+        background: #f7f8f5;
+        height: 72px;
+        left: 0;
+        padding: 15px 28px;
+        position: fixed;
+        top: 0;
+        width: 100%;
+      }
+
+      .address {
+        background: #fff;
+        border: 1px solid #d9ded7;
+        border-radius: 12px;
+        color: #69766c;
+        font-size: 14px;
+        margin: 0 auto;
+        max-width: 900px;
+        padding: 11px 18px;
+      }
+
+      .copy {
+        left: 76px;
+        max-width: 580px;
+        position: absolute;
+        top: 220px;
+      }
+
+      .eyebrow {
+        color: #f9d648;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        font-size: 58px;
+        letter-spacing: -0.05em;
+        line-height: 1.02;
+        margin: 18px 0 22px;
+      }
+
+      .copy p {
+        color: #aeb5c0;
+        font-size: 19px;
+        line-height: 1.6;
+      }
+
+      iframe {
+        background: #090b0f;
+        border: 0;
+        border-radius: 14px;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+        height: 600px;
+        position: absolute;
+        right: 88px;
+        top: 104px;
+        width: 390px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="browser">
+      <div class="address">https://open-garden.example</div>
+    </div>
+    <section class="copy">
+      <div class="eyebrow">One click to contribution</div>
+      <h2>Your agent has the change request.</h2>
+      <p>
+        Buzz This creates a focused public build channel and sends one signed
+        assignment to your favorite Buzz agent.
+      </p>
+    </section>
+    <iframe src="popup-success.html" title="Buzz This success popup"></iframe>
+  </body>
+</html>

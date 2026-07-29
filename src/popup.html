@@ -43,7 +43,8 @@
             />
           </label>
           <p class="security-note">
-            Your nsec stays in Chrome session storage and clears when Chrome exits.
+            Your nsec stays in Chrome session storage, is used only to sign
+            Buzz requests, and clears when Chrome exits.
           </p>
           <button type="submit">Connect</button>
         </form>
@@ -72,6 +73,11 @@
             placeholder="Describe the improvement you want your agent to make…"
             required
           ></textarea>
+          <p class="data-note">
+            This tab’s links and nearby text are inspected locally. GitHub
+            verifies candidate repositories. Your selected repository and
+            request are posted to a public six-hour Buzz channel.
+          </p>
           <button id="launch-button" type="submit">Buzz my agent</button>
         </form>
       </section>
@@ -85,17 +91,37 @@
         <button id="scan-again" class="secondary" type="button">Scan again</button>
       </section>
 
+      <section id="dispatch-view" class="centered" hidden>
+        <div id="dispatch-spinner" class="spinner" aria-hidden="true"></div>
+        <p id="dispatch-title" class="scan-title"></p>
+        <p id="dispatch-copy" class="muted"></p>
+        <code id="dispatch-channel-id" hidden></code>
+        <button id="dispatch-reset" class="secondary" type="button" hidden>
+          Scan another site
+        </button>
+      </section>
+
       <section id="success-view" class="centered" hidden>
         <div class="success-icon" aria-hidden="true">✓</div>
-        <p class="scan-title">Agent buzzed</p>
+        <p class="scan-title">Assignment dispatched</p>
         <p id="success-copy" class="muted"></p>
         <code id="channel-id"></code>
+        <button id="new-build" class="secondary" type="button">
+          Scan another site
+        </button>
       </section>
 
       <p id="error" role="alert" hidden></p>
       <footer id="session-footer" hidden>
         <span>Flint relay</span>
-        <button id="logout" type="button">Log out</button>
+        <span>
+          <a
+            href="https://github.com/matbalez/buzz-this/blob/main/PRIVACY.md"
+            target="_blank"
+            rel="noreferrer"
+          >Privacy</a>
+          <button id="logout" type="button">Log out</button>
+        </span>
       </footer>
     </main>
     <script src="popup.js"></script>

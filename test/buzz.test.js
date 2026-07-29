@@ -6,6 +6,7 @@ import {
   verifyEvent,
 } from "nostr-tools";
 import {
+  AGENT_SETTLE_MS,
   CHANNEL_TTL_SECONDS,
   RELAY_HTTP_URL,
   authenticateRelay,
@@ -69,6 +70,7 @@ test("creates, staffs, and briefs a six-hour public build channel", async () => 
   const agentPubkey = getPublicKey(agentSecret);
   const agentNpub = nip19.npubEncode(agentPubkey);
   const requests = [];
+  const settleCalls = [];
   const fetchImpl = async (url, init) => {
     requests.push({ init, url });
     return {
@@ -88,12 +90,14 @@ test("creates, staffs, and briefs a six-hour public build channel", async () => 
     fetchImpl,
     nsec: nip19.nsecEncode(userSecret),
     repositoryUrl: "https://github.com/example/site",
+    settle: async (milliseconds) => settleCalls.push(milliseconds),
     siteName: "www.example.com",
     userInstruction: "Improve the homepage contrast",
   });
 
   assert.equal(result.channelName, "build-example-com");
   assert.equal(requests.length, 3);
+  assert.deepEqual(settleCalls, [AGENT_SETTLE_MS]);
 
   const [created, added, message] = requests.map(({ init }) =>
     JSON.parse(init.body),
@@ -157,6 +161,7 @@ test("does not create a channel for an empty instruction", async () => {
       },
       nsec: nip19.nsecEncode(userSecret),
       repositoryUrl: "https://github.com/example/site",
+      settle: async () => {},
       siteName: "example.com",
       userInstruction: " ",
     }),
@@ -188,6 +193,7 @@ test("reports the recoverable channel when agent notification fails", async () =
       },
       nsec: nip19.nsecEncode(userSecret),
       repositoryUrl: "https://github.com/example/site",
+      settle: async () => {},
       siteName: "example.com",
       userInstruction: "Improve contrast",
     }),

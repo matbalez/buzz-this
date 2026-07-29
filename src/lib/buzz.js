@@ -4,6 +4,7 @@ import { decodeNsec } from "./identity.js";
 export const RELAY_HTTP_URL = "https://flint.communities.buzz.xyz";
 export const RELAY_WS_URL = "wss://flint.communities.buzz.xyz";
 export const CHANNEL_TTL_SECONDS = 6 * 60 * 60;
+export const AGENT_SETTLE_MS = 3_000;
 
 function bytesToHex(bytes) {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join(
@@ -69,9 +70,24 @@ async function relayPost(path, value, secretKey, fetchImpl) {
   const result = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(
+    const error = new Error(
       result.error || result.message || `Relay error ${response.status}.`,
     );
+    error.status = response.status;
+    throw error;
+  }
+  return result;
+}
+
+async function queryEvents(filter, secretKey, fetchImpl) {
+  const result = await relayPost(
+    "/query",
+    [filter],
+    secretKey,
+    fetchImpl,
+  );
+  if (!Array.isArray(result)) {
+    throw new Error("The relay returned an invalid query response.");
   }
   return result;
 }
@@ -101,6 +117,27 @@ export async function submitEvent(event, secretKey, fetchImpl = fetch) {
   return result;
 }
 
+async function ensureEvent(event, secretKey, fetchImpl) {
+  try {
+    return await submitEvent(event, secretKey, fetchImpl);
+  } catch (error) {
+    if (error?.status && error.status < 500) throw error;
+    try {
+      const existing = await queryEvents(
+        { ids: [event.id], limit: 1 },
+        secretKey,
+        fetchImpl,
+      );
+      if (existing.some(({ id }) => id === event.id)) {
+        return { accepted: true, event_id: event.id, message: "already stored" };
+      }
+    } catch {
+      // Preserve the original publication error when confirmation also fails.
+    }
+    throw error;
+  }
+}
+
 export function buildChannelName(siteName) {
   const slug = siteName
     .toLowerCase()
@@ -119,25 +156,26 @@ export function buildInstruction(repositoryUrl, userInstruction, agentNpub) {
   ].join("\n");
 }
 
-export async function launchBuild({
-  agentNpub,
-  agentPubkey,
-  nsec,
-  repositoryUrl,
-  siteName,
-  userInstruction,
-  fetchImpl = fetch,
-}) {
+export function validateBuildInstruction(userInstruction) {
   const instruction = userInstruction.trim();
   if (!instruction) throw new Error("Describe the change you want.");
   if (instruction.length > 8_000) {
     throw new Error("Keep the change request under 8,000 characters.");
   }
+  return instruction;
+}
 
+export async function createBuildChannel({
+  agentPubkey,
+  channelId = crypto.randomUUID(),
+  channelName,
+  createdAt = Math.floor(Date.now() / 1000),
+  nsec,
+  siteName,
+  fetchImpl = fetch,
+}) {
   const secretKey = decodeNsec(nsec);
-  const channelId = crypto.randomUUID();
-  const channelName = buildChannelName(siteName);
-  const createdAt = Math.floor(Date.now() / 1000);
+  const resolvedChannelName = channelName || buildChannelName(siteName);
 
   const createEvent = signEvent(
     {
@@ -145,7 +183,7 @@ export async function launchBuild({
       kind: 9007,
       tags: [
         ["h", channelId],
-        ["name", channelName],
+        ["name", resolvedChannelName],
         ["visibility", "open"],
         ["channel_type", "stream"],
         ["about", `One-shot improvement for ${siteName}`],
@@ -154,9 +192,8 @@ export async function launchBuild({
     },
     secretKey,
   );
-  await submitEvent(createEvent, secretKey, fetchImpl);
+  await ensureEvent(createEvent, secretKey, fetchImpl);
 
-  let messageEvent;
   try {
     const addAgentEvent = signEvent(
       {
@@ -170,21 +207,44 @@ export async function launchBuild({
       },
       secretKey,
     );
-    await submitEvent(addAgentEvent, secretKey, fetchImpl);
-
-    messageEvent = signEvent(
-      {
-        content: buildInstruction(repositoryUrl, instruction, agentNpub),
-        createdAt,
-        kind: 9,
-        tags: [
-          ["h", channelId],
-          ["p", agentPubkey],
-        ],
-      },
-      secretKey,
+    await ensureEvent(addAgentEvent, secretKey, fetchImpl);
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    throw new Error(
+      `${resolvedChannelName} (${channelId}) was created, but the agent could not be added: ${detail}`,
     );
-    await submitEvent(messageEvent, secretKey, fetchImpl);
+  }
+
+  return { channelId, channelName: resolvedChannelName };
+}
+
+export async function notifyBuildAgent({
+  agentNpub,
+  agentPubkey,
+  channelId,
+  channelName,
+  createdAt = Math.floor(Date.now() / 1000),
+  nsec,
+  repositoryUrl,
+  userInstruction,
+  fetchImpl = fetch,
+}) {
+  const instruction = validateBuildInstruction(userInstruction);
+  const secretKey = decodeNsec(nsec);
+  const messageEvent = signEvent(
+    {
+      content: buildInstruction(repositoryUrl, instruction, agentNpub),
+      createdAt,
+      kind: 9,
+      tags: [
+        ["h", channelId],
+        ["p", agentPubkey],
+      ],
+    },
+    secretKey,
+  );
+  try {
+    await ensureEvent(messageEvent, secretKey, fetchImpl);
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
     throw new Error(
@@ -198,4 +258,44 @@ export async function launchBuild({
     messageEventId: messageEvent.id,
     userNpub: nip19.npubEncode(messageEvent.pubkey),
   };
+}
+
+export async function launchBuild({
+  agentNpub,
+  agentPubkey,
+  channelId = crypto.randomUUID(),
+  channelName,
+  createdAt = Math.floor(Date.now() / 1000),
+  messageCreatedAt,
+  nsec,
+  repositoryUrl,
+  siteName,
+  userInstruction,
+  fetchImpl = fetch,
+  settle = (milliseconds) =>
+    new Promise((resolve) => setTimeout(resolve, milliseconds)),
+  settleMs = AGENT_SETTLE_MS,
+}) {
+  validateBuildInstruction(userInstruction);
+  const channel = await createBuildChannel({
+    agentPubkey,
+    channelId,
+    channelName,
+    createdAt,
+    fetchImpl,
+    nsec,
+    siteName,
+  });
+  await settle(settleMs);
+  return notifyBuildAgent({
+    agentNpub,
+    agentPubkey,
+    channelId: channel.channelId,
+    channelName: channel.channelName,
+    createdAt: messageCreatedAt,
+    fetchImpl,
+    nsec,
+    repositoryUrl,
+    userInstruction,
+  });
 }
