@@ -3,7 +3,7 @@
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
-  background: #090b0f;
+  background: #be185d;
   color: #f7f8fa;
 }
 
@@ -16,8 +16,8 @@ body {
   width: 390px;
   min-height: 470px;
   background:
-    radial-gradient(circle at 75% -5%, rgba(255, 212, 59, 0.14), transparent 34%),
-    #090b0f;
+    radial-gradient(circle at 75% -5%, rgba(255, 255, 255, 0.18), transparent 34%),
+    #be185d;
 }
 
 main {
@@ -64,7 +64,7 @@ h1 {
 .brand p,
 .muted,
 .security-note {
-  color: #9299a6;
+  color: #fce7f3;
 }
 
 .brand p {
@@ -87,7 +87,7 @@ form {
 }
 
 label {
-  color: #d9dde5;
+  color: #f7f8fa;
   display: grid;
   font-size: 12px;
   font-weight: 700;
@@ -294,7 +294,7 @@ button.secondary {
 footer {
   align-items: center;
   border-top: 1px solid #1c2129;
-  color: #727985;
+  color: #fbcfe8;
   display: flex;
   font-size: 10px;
   justify-content: space-between;
@@ -304,7 +304,7 @@ footer {
 
 footer button {
   background: transparent;
-  color: #9299a6;
+  color: #fce7f3;
   font-size: 10px;
   padding: 4px;
 }
